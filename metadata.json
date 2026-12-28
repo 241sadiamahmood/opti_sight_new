@@ -1,0 +1,6 @@
+{
+  "name": "OptiSight AI — Beyond Vision",
+  "description": "A 4-minute cinematic Hult Prize pitch experience exploring AI-assisted diabetic retinopathy classification and accessible retinal screening by Sadia Mahmood.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

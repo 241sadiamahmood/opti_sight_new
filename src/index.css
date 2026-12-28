@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #020711;
+  --color-midnight: #061126;
+  --color-midnight-elevated: #0b1a36;
+  --color-cyan-electric: #20d7e5;
+  --color-turquoise-soft: #62e5d6;
+  --color-amber-medical: #f59e0b;
+
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  background-color: #020711;
+  color: #f8fafc;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #020711;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+  text-wrap: balance;
+}
+
+.font-scientific {
+  font-family: var(--font-sans);
+}
+
+.font-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle cinematic film grain overlay (pointer-events-none, ultra-light opacity) */
+.cinema-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Custom hairline scrollbars for drawer / script panel */
+.subtle-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.subtle-scroll::-webkit-scrollbar-track {
+  background: rgba(6, 17, 38, 0.4);
+}
+.subtle-scroll::-webkit-scrollbar-thumb {
+  background: rgba(32, 215, 229, 0.28);
+  border-radius: 9999px;
+}
+.subtle-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(32, 215, 229, 0.5);
+}
+
+/* Ken Burns slow cinematic motion keyframes (compositor-only transform) */
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1.0) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.09) translate3d(-0.6%, -0.4%, 0);
+  }
+}
+
+@keyframes irisPortalZoom {
+  0% {
+    transform: scale(1.0) translate3d(0, 0, 0);
+  }
+  60% {
+    transform: scale(1.16) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.28) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes scanBeam {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.9;
+  }
+  88% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes dataPulseFlow {
+  0% {
+    stroke-dashoffset: 240;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 22s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+}
+
+.animate-iris-zoom {
+  animation: irisPortalZoom 15s cubic-bezier(0.32, 0.02, 0.2, 1) forwards;
+}
+
+.animate-scan-beam {
+  animation: scanBeam 4.8s ease-in-out infinite;
+}
+
+.animate-data-flow {
+  animation: dataPulseFlow 3.5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ken-burns,
+  .animate-iris-zoom,
+  .animate-scan-beam,
+  .animate-data-flow {
+    animation: none !important;
+  }
+}
+
+/* Custom range input styling for timeline / exploded view slider */
+input[type="range"].cinema-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"].cinema-slider::-webkit-slider-runnable-track {
+  height: 2px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 9999px;
+}
+input[type="range"].cinema-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: #20d7e5;
+  margin-top: -5px;
+  border: 2px solid #020711;
+  transition: transform 0.15s ease;
+}
+input[type="range"].cinema-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.25);
+}
+input[type="range"].cinema-slider::-moz-range-track {
+  height: 2px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 9999px;
+}
+input[type="range"].cinema-slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: #20d7e5;
+  border: 2px solid #020711;
+}
