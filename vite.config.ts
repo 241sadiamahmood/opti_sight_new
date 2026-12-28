@@ -6,7 +6,7 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
-    base: '/opti_sight_new/',
+    base: process.env.GITHUB_ACTIONS ? '/opti_sight_new/' : '/',
     plugins: [
       react(),
       tailwindcss(),
