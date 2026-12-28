@@ -1,10 +1,13 @@
+export 
+const IMAGE_BASE = `${import.meta.env.BASE_URL}src/assets/images/`;
+
 export const MEDIA_ASSETS = {
-  openingEye: '/src/assets/images/opening_eye_macro_1798448830439.jpg',
-  ayeshaCommunity: '/src/assets/images/ayesha_community_portrait_1798448831232.jpg',
-  ayeshaCloseup: '/src/assets/images/ayesha_closeup_dramatic_1798448832714.jpg',
-  ayeshaClinic: '/src/assets/images/ayesha_clinic_screening_1798448833446.jpg',
-  fundusHealthy: '/src/assets/images/fundus_healthy_retina_1798448833580.jpg',
-  fundusDR: '/src/assets/images/fundus_dr_retina_1798448832718.jpg',
+  openingEye: `${IMAGE_BASE}opening_eye_macro_1798448830439.jpg`,
+  ayeshaCommunity: `${IMAGE_BASE}ayesha_community_portrait_1798448831232.jpg`,
+  ayeshaCloseup: `${IMAGE_BASE}ayesha_closeup_dramatic_1798448832714.jpg`,
+  ayeshaClinic: `${IMAGE_BASE}ayesha_clinic_screening_1798448833446.jpg`,
+  fundusHealthy: `${IMAGE_BASE}fundus_healthy_retina_1798448833580.jpg`,
+  fundusDR: `${IMAGE_BASE}fundus_dr_retina_1798448832718.jpg`,
 } as const;
 
 export const STREAMLIT_APP_URL =
