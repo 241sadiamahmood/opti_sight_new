@@ -6,7 +6,7 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
-    base: '/OptiSight_Final/',
+    base: '/opti_sight_new/',
     plugins: [
       react(),
       tailwindcss(),
